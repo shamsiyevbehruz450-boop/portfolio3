@@ -1,0 +1,154 @@
+/* Hero Animation */
+.hero-content h1 {
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+.hero-content p {
+    animation: fadeInUp 1.5s ease-in-out 0.5s;
+}
+
+.hero-content a {
+    animation: fadeInUp 1.5s ease-in-out 1s;
+}
+
+/* Keyframes for fade-in and move-up effect */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Timeline Animation */
+.timeline-item {
+    opacity: 0;
+    transform: translateX(100px);
+    animation: slideIn 0.6s forwards;
+}
+
+.timeline-item:nth-child(odd) {
+    animation: slideInLeft 0.6s forwards;
+}
+
+.timeline-item:nth-child(even) {
+    animation: slideInRight 0.6s forwards;
+}
+
+/* Keyframes for sliding in */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* Service Card Hover Animation */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+/* Using 'visibility' and 'opacity' to animate on scroll */
+@keyframes fadeInOnScroll {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+section {
+    animation: fadeInOnScroll 2s ease-in-out forwards;
+}
+
+@media (max-width: 768px) {
+    /* For mobile devices, shorten animations */
+    section {
+        animation-duration: 1.5s;
+    }
+}
+/* Bounce Animation for CTA Button */
+.cta {
+    animation: bounce 2s infinite;
+}
+
+/* Keyframes for bounce animation */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+/* Fade-in animation for sections */
+.about, .contact {
+    opacity: 0;
+    animation: fadeInOnScroll 2s forwards;
+}
+
+@keyframes fadeInOnScroll {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+section {
+    animation: fadeInOnScroll 2s ease-in-out forwards;
+}
+.nav-menu a {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #ffd700;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
